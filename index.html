@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gringo Devis - أداة حساب تكلفة الطباعة الذكية</title>
+    <meta name="description" content="احسب تكلفة الطباعة بسهولة واحترافية. أفضل أداة لحساب أسعار الطباعة بسرعة ودقة">
+    <meta name="keywords" content="طباعة, حساب تكلفة, Gringo Devis, أسعار الطباعة, أداة حساب">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        secondary: "#8b5cf6",
+                        accent: "#06b6d4"
+                    },
+                    fontFamily: {
+                        'arabic': ['Tajawal', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.7 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hover-grow {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-grow:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .rtl-direction {
+            direction: rtl;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 rtl-direction font-arabic text-gray-800">
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                        <i class="fas fa-calculator text-white text-xl"></i>
+                    </div>
+                    <a href="#" class="mr-3 text-2xl font-bold gradient-text">Gringo Devis</a>
+                </div>
+                
+                <ul id="nav-list" class="hidden md:flex items-center space-x-8 space-x-reverse"></ul>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button id="language-toggle" class="px-4 py-2 rounded-full border border-gray-300 hover:border-primary transition-colors text-sm">
+                        <span class="language-text">English</span>
+                    </button>
+                    <button class="md:hidden" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-xl text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden mt-4 md:hidden">
+                <ul id="mobile-nav-list" class="space-y-4"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+                    <div class="inline-block px-4 py-2 bg-white/20 rounded-full mb-6">
+                        <span class="text-sm">الطريقة الأذكى لحساب تكاليف الطباعة</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Gringo Devis</h1>
+                    <h2 class="text-2xl md:text-3xl font-semibold mb-4">احسب تكلفة الطباعة بسهولة واحترافية</h2>
+                    <p class="text-lg text-white/90 mb-8">أفضل أداة لحساب أسعار الطباعة بسرعة ودقة. صممت خصيصًا للمحلات التجارية، الطلاب، المصممين، والشركات.</p>
+                    
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 sm:space-x-reverse">
+                        <button class="bg-white text-primary px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition-colors flex items-center justify-center hover-grow">
+                            <i class="fab fa-android ml-2 text-2xl"></i>
+                            <span>تحميل للأندرويد</span>
+                        </button>
+                        <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-colors flex items-center justify-center hover-grow">
+                            <i class="fas fa-desktop ml-2 text-2xl"></i>
+                            <span>تحميل للكمبيوتر</span>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center space-x-4 space-x-reverse">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-300 ml-1"></i>
+                            <i class="fas fa-star text-yellow-300 ml-1"></i>
+                            <i class="fas fa-star text-yellow-300 ml-1"></i>
+                            <i class="fas fa-star text-yellow-300 ml-1"></i>
+                            <i class="fas fa-star text-yellow-300 ml-1"></i>
+                        </div>
+                        <span>+5,000 تقييم ⭐</span>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 relative">
+                    <div class="relative animate-float">
+                        <div class="absolute -top-4 -right-4 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-4 -left-4 w-48 h-48 bg-accent/20 rounded-full blur-2xl"></div>
+                        
+                        <div class="relative bg-white/10 backdrop-blur-sm rounded-3xl p-2 card-shadow">
+                            <div class="bg-white rounded-2xl overflow-hidden">
+                                <div class="bg-gradient-to-r from-primary to-secondary p-4">
+                                    <div class="flex justify-between items-center">
+                                        <div class="text-white font-bold">Gringo Devis</div>
+                                        <div class="flex space-x-2 space-x-reverse">
+                                            <div class="w-3 h-3 bg-white rounded-full"></div>
+                                            <div class="w-3 h-3 bg-white/70 rounded-full"></div>
+                                            <div class="w-3 h-3 bg-white/40 rounded-full"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <div class="mb-6">
+                                        <h3 class="font-bold text-lg text-gray-800 mb-2">حاسبة الطباعة الذكية</h3>
+                                        <div class="h-2 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                                    </div>
+                                    
+                                    <div class="space-y-6">
+                                        <div>
+                                            <label class="block text-gray-600 mb-2">نوع الطباعة</label>
+                                            <div class="flex space-x-2 space-x-reverse">
+                                                <span class="px-3 py-2 bg-primary/10 text-primary rounded-lg">ورق</span>
+                                                <span class="px-3 py-2 bg-gray-100 text-gray-600 rounded-lg">صور</span>
+                                                <span class="px-3 py-2 bg-gray-100 text-gray-600 rounded-lg">أخرى</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-gray-600 mb-2">الألوان</label>
+                                            <div class="flex space-x-2 space-x-reverse">
+                                                <span class="px-3 py-2 bg-primary/10 text-primary rounded-lg">ملون</span>
+                                                <span class="px-3 py-2 bg-gray-100 text-gray-600 rounded-lg">أسود وأبيض</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-gray-600 mb-2">الكمية</label>
+                                                <div class="flex items-center border rounded-lg px-3 py-2">
+                                                    <button class="text-gray-500">-</button>
+                                                    <input type="text" value="100" class="w-full text-center border-0 focus:ring-0">
+                                                    <button class="text-gray-500">+</button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div>
+                                                <label class="block text-gray-600 mb-2">الحجم</label>
+                                                <select class="w-full border rounded-lg px-3 py-2">
+                                                    <option>A4</option>
+                                                    <option>A3</option>
+                                                    <option>A5</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="pt-4 border-t">
+                                            <div class="flex justify-between mb-2">
+                                                <span class="text-gray-600">التكلفة الإجمالية</span>
+                                                <span class="text-2xl font-bold gradient-text">45.75 ر.س</span>
+                                            </div>
+                                            <button class="w-full gradient-bg text-white py-3 rounded-lg font-bold">احسب الآن</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">مميزات التطبيق</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Gringo Devis يوفر كل ما تحتاجه لحساب تكاليف الطباعة بدقة وسرعة</p>
+            </div>
+            
+            <div id="features-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">كيفية الاستخدام</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">ثلاث خطوات بسيطة لحساب تكلفة الطباعة</p>
+            </div>
+            
+            <div id="steps-container" class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">واجهة التطبيق</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">تصميم حديث وسهل الاستخدام</p>
+            </div>
+            
+            <div id="screenshots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">لماذا Gringo Devis؟</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">الأسباب التي تجعلنا الخيار الأمثل</p>
+            </div>
+            
+            <div id="benefits-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="py-16 gradient-bg text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">حمل التطبيق الآن</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">انضم إلى آلاف المستخدمين الذين وثقوا بـ Gringo Devis لحساب تكاليف الطباعة</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center space-y-6 sm:space-y-0 sm:space-x-6 sm:space-x-reverse">
+                <button class="bg-white text-primary px-10 py-5 rounded-xl font-bold text-lg hover:bg-gray-100 transition-colors flex items-center justify-center hover-grow">
+                    <i class="fab fa-android ml-3 text-3xl"></i>
+                    <div class="text-right">
+                        <div class="text-sm">تحميل من</div>
+                        <div class="text-xl">متجر Google Play</div>
+                    </div>
+                </button>
+                
+                <button class="bg-transparent border-2 border-white text-white px-10 py-5 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors flex items-center justify-center hover-grow">
+                    <i class="fas fa-desktop ml-3 text-3xl"></i>
+                    <div class="text-right">
+                        <div class="text-sm">تحميل نسخة</div>
+                        <div class="text-xl">الكمبيوتر (Windows)</div>
+                    </div>
+                </button>
+            </div>
+            
+            <div class="mt-12 flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-12 md:space-x-reverse">
+                <div class="text-center">
+                    <div class="text-4xl font-bold">+50,000</div>
+                    <div class="text-white/80">مستخدم نشط</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold">4.8</div>
+                    <div class="text-white/80">تقييم التطبيق</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold">%99.7</div>
+                    <div class="text-white/80">دقة في الحسابات</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calculator text-white text-xl"></i>
+                        </div>
+                        <div class="mr-3 text-xl font-bold">Gringo Devis</div>
+                    </div>
+                    <p class="text-gray-400 mb-6">أفضل أداة لحساب أسعار الطباعة بسرعة ودقة. صممت خصيصًا لتبسيط عمليات حساب تكاليف الطباعة.</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">روابط سريعة</h3>
+                    <ul id="footer-links-1" class="space-y-3"></ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">الدعم</h3>
+                    <ul id="footer-links-2" class="space-y-3"></ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">اشترك في النشرة الإخبارية</h3>
+                    <p class="text-gray-400 mb-4">احصل على آخر التحديثات والعروض الخاصة.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="flex-grow px-4 py-3 rounded-r-lg bg-gray-800 border-0 text-white focus:ring-2 focus:ring-primary focus:outline-none">
+                        <button class="gradient-bg px-6 rounded-l-lg font-bold hover:opacity-90 transition-opacity">اشترك</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 Gringo Devis. جميع الحقوق محفوظة.</div>
+                <div class="flex space-x-6 space-x-reverse text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition-colors">سياسة الخصوصية</a>
+                    <a href="#" class="hover:text-white transition-colors">شروط الاستخدام</a>
+                    <a href="#" class="hover:text-white transition-colors">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data and Rendering -->
+    <script>
+        // ==================== DATA LAYER ====================
+        // Navigation items
+        const navigationItems = [
+            { "label": "الرئيسية", "href": "#home" },
+            { "label": "المميزات", "href": "#features" },
+            { "label": "كيفية الاستخدام", "href": "#how-it-works" },
+            { "label": "واجهة التطبيق", "href": "#screenshots" },
+            { "label": "التنزيل", "href": "#download" }
+        ];
+
+        // Features data
+        const features = [
+            { 
+                "icon": "fas fa-calculator", 
+                "title": "حساب الأسعار الذكي", 
+                "description": "حساب دقيق لأسعار الطباعة بناءً على النوع، الألوان، الكمية والحجم" 
+            },
+            { 
+                "icon": "fas fa-print", 
+                "title": "دعم جميع أنواع الطباعة", 
+                "description": "يدعم جميع أنواع الطباعة الورقية، الصور، والمستندات المختلفة" 
+            },
+            { 
+                "icon": "fas fa-palette", 
+                "title": "حساب الألوان والأسود والأبيض", 
+                "description": "يحسب الفروقات بين الطباعة الملونة والطباعة بالأبيض والأسود بدقة" 
+            },
+            { 
+                "icon": "fas fa-bolt", 
+                "title": "واجهة سهلة وسريعة", 
+                "description": "تصميم بسيط وسهل الاستخدام يسمح بالحصول على النتائج في ثوانٍ" 
+            },
+            { 
+                "icon": "fas fa-boxes", 
+                "title": "دعم الكميات الكبيرة", 
+                "description": "يحسب تكاليف الطباعة للكميات الكبيرة مع خصومات تلقائية" 
+            },
+            { 
+                "icon": "fas fa-rocket", 
+                "title": "نتائج فورية", 
+                "description": "الحصول على الأسعار فورًا دون انتظار أو عمليات معقدة" 
+            }
+        ];
+
+        // Steps data
+        const steps = [
+            { 
+                "number": "1", 
+                "title": "اختر نوع الطباعة", 
+                "description": "حدد نوع المادة المراد طباعتها (ورق، صورة، مستند، إلخ)" 
+            },
+            { 
+                "number": "2", 
+                "title": "أدخل التفاصيل", 
+                "description": "أدخل الكمية، الحجم، الألوان، والتفاصيل الأخرى المطلوبة" 
+            },
+            { 
+                "number": "3", 
+                "title": "احصل على السعر فورًا", 
+                "description": "احصل على التكلفة النهائية مع تفاصيل مفصلة عن الأسعار" 
+            }
+        ];
+
+        // Screenshots data
+        const screenshots = [
+            { 
+                "img": "https://picsum.photos/400/800?random=10", 
+                "alt": "واجهة الحاسبة الرئيسية في تطبيق Gringo Devis" 
+            },
+            { 
+                "img": "https://picsum.photos/400/800?random=11", 
+                "alt": "شاشة اختيار نوع الطباعة في التطبيق" 
+            },
+            { 
+                "img": "https://picsum.photos/400/800?random=12", 
+                "alt": "نتائج حساب تكلفة الطباعة في Gringo Devis" 
+            }
+        ];
+
+        // Benefits data
+        const benefits = [
+            { 
+                "icon": "fas fa-clock", 
+                "title": "وفر الوقت", 
+                "description": "لا حاجة للبحث والاستفسار عن الأسعار، احصل على التكلفة فورًا" 
+            },
+            { 
+                "icon": "fas fa-bullseye", 
+                "title": "دقة في الحساب", 
+                "description": "خوارزميات دقيقة تعتمد على أسعار السوق الحقيقية" 
+            },
+            { 
+                "icon": "fas fa-users", 
+                "title": "مناسب للجميع", 
+                "description": "صمم خصيصًا للمحلات التجارية، الطلاب، المصممين، والشركات" 
+            }
+        ];
+
+        // Footer links data
+        const footerLinks1 = [
+            { "label": "الرئيسية", "href": "#home" },
+            { "label": "المميزات", "href": "#features" },
+            { "label": "كيفية الاستخدام", "href": "#how-it-works" },
+            { "label": "التنزيل", "href": "#download" }
+        ];
+
+        const footerLinks2 = [
+            { "label": "المساعدة", "href": "#help" },
+            { "label": "الأسئلة الشائعة", "href": "#faq" },
+            { "label": "الدعم الفني", "href": "#support" },
+            { "label": "اتصل بنا", "href": "#contact" }
+        ];
+
+        // Language data
+        const languageData = {
+            "ar": {
+                "languageText": "English",
+                "navItems": navigationItems,
+                "features": features,
+                "steps": steps,
+                "screenshots": screenshots,
+                "benefits": benefits,
+                "footerLinks1": footerLinks1,
+                "footerLinks2": footerLinks2
+            },
+            "en": {
+                "languageText": "العربية",
+                "navItems": [
+                    { "label": "Home", "href": "#home" },
+                    { "label": "Features", "href": "#features" },
+                    { "label": "How It Works", "href": "#how-it-works" },
+                    { "label": "Screenshots", "href": "#screenshots" },
+                    { "label": "Download", "href": "#download" }
+                ],
+                "features": [
+                    { 
+                        "icon": "fas fa-calculator", 
+                        "title": "Smart Price Calculation", 
+                        "description": "Accurate calculation of printing prices based on type, colors, quantity and size" 
+                    },
+                    { 
+                        "icon": "fas fa-print", 
+                        "title": "All Printing Types", 
+                        "description": "Supports all types of paper printing, photos, and different documents" 
+                    },
+                    { 
+                        "icon": "fas fa-palette", 
+                        "title": "Color & B/W Calculation", 
+                        "description": "Calculates differences between color and black & white printing accurately" 
+                    },
+                    { 
+                        "icon": "fas fa-bolt", 
+                        "title": "Easy & Fast Interface", 
+                        "description": "Simple and easy-to-use design to get results in seconds" 
+                    },
+                    { 
+                        "icon": "fas fa-boxes", 
+                        "title": "Bulk Quantity Support", 
+                        "description": "Calculates printing costs for large quantities with automatic discounts" 
+                    },
+                    { 
+                        "icon": "fas fa-rocket", 
+                        "title": "Instant Results", 
+                        "description": "Get prices instantly without waiting or complex processes" 
+                    }
+                ],
+                "steps": [
+                    { 
+                        "number": "1", 
+                        "title": "Select Printing Type", 
+                        "description": "Choose the type of material to print (paper, photo, document, etc.)" 
+                    },
+                    { 
+                        "number": "2", 
+                        "title": "Enter Details", 
+                        "description": "Enter quantity, size, colors, and other required details" 
+                    },
+                    { 
+                        "number": "3", 
+                        "title": "Get Price Instantly", 
+                        "description": "Get the final cost with detailed price breakdown" 
+                    }
+                ],
+                "screenshots": screenshots,
+                "benefits": [
+                    { 
+                        "icon": "fas fa-clock", 
+                        "title": "Save Time", 
+                        "description": "No need to search and inquire about prices, get the cost instantly" 
+                    },
+                    { 
+                        "icon": "fas fa-bullseye", 
+                        "title": "Calculation Accuracy", 
+                        "description": "Accurate algorithms based on real market prices" 
+                    },
+                    { 
+                        "icon": "fas fa-users", 
+                        "title": "Suitable for Everyone", 
+                        "description": "Designed specifically for shops, students, designers, and businesses" 
+                    }
+                ],
+                "footerLinks1": [
+                    { "label": "Home", "href": "#home" },
+                    { "label": "Features", "href": "#features" },
+                    { "label": "How It Works", "href": "#how-it-works" },
+                    { "label": "Download", "href": "#download" }
+                ],
+                "footerLinks2": [
+                    { "label": "Help", "href": "#help" },
+                    { "label": "FAQ", "href": "#faq" },
+                    { "label": "Support", "href": "#support" },
+                    { "label": "Contact Us", "href": "#contact" }
+                ]
+            }
+        };
+
+        // ==================== RENDER FUNCTIONS ====================
+        // Render navigation items
+        function renderNavItems(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="text-gray-700 hover:text-primary font-medium transition-colors">${item.label}</a></li>`
+            ).join("");
+        }
+
+        // Render features
+        function renderFeatures(items) {
+            return items.map(item => 
+                `<div class="bg-white rounded-2xl p-6 card-shadow hover-grow border border-gray-100">
+                    <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center mb-6">
+                        <i class="${item.icon} text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">${item.title}</h3>
+                    <p class="text-gray-600">${item.description}</p>
+                </div>`
+            ).join("");
+        }
+
+        // Render steps
+        function renderSteps(items) {
+            return items.map((item, index) => 
+                `<div class="text-center relative">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
+                        ${item.number}
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">${item.title}</h3>
+                    <p class="text-gray-600">${item.description}</p>
+                    ${index < items.length - 1 ? 
+                        `<div class="hidden md:block absolute top-10 left-1/2 w-full h-0.5 bg-gradient-to-l from-primary to-secondary"></div>` 
+                        : ""}
+                </div>`
+            ).join("");
+        }
+
+        // Render screenshots
+        function renderScreenshots(items) {
+            return items.map((item, index) => 
+                `<div class="rounded-2xl overflow-hidden card-shadow hover-grow">
+                    <img src="${item.img}" alt="${item.alt}" class="w-full h-auto" loading="lazy">
+                    <div class="bg-white p-4">
+                        <div class="text-sm text-gray-500">شاشة ${index + 1}</div>
+                        <div class="font-medium">${index === 0 ? "واجهة الحاسبة الرئيسية" : index === 1 ? "اختيار نوع الطباعة" : "نتائج الحساب"}</div>
+                    </div>
+                </div>`
+            ).join("");
+        }
+
+        // Render benefits
+        function renderBenefits(items) {
+            return items.map(item => 
+                `<div class="text-center bg-white rounded-2xl p-8 card-shadow hover-grow">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="${item.icon} text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">${item.title}</h3>
+                    <p class="text-gray-600">${item.description}</p>
+                </div>`
+            ).join("");
+        }
+
+        // Render footer links
+        function renderFooterLinks(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="text-gray-400 hover:text-white transition-colors">${item.label}</a></li>`
+            ).join("");
+        }
+
+        // ==================== INITIALIZATION ====================
+        let currentLanguage = "ar";
+        
+        function initializePage() {
+            // Set initial language
+            updateLanguage(currentLanguage);
+            
+            // Render all sections
+            document.getElementById("nav-list").innerHTML = renderNavItems(navigationItems);
+            document.getElementById("mobile-nav-list").innerHTML = renderNavItems(navigationItems);
+            document.getElementById("features-grid").innerHTML = renderFeatures(features);
+            document.getElementById("steps-container").innerHTML = renderSteps(steps);
+            document.getElementById("screenshots-grid").innerHTML = renderScreenshots(screenshots);
+            document.getElementById("benefits-grid").innerHTML = renderBenefits(benefits);
+            document.getElementById("footer-links-1").innerHTML = renderFooterLinks(footerLinks1);
+            document.getElementById("footer-links-2").innerHTML = renderFooterLinks(footerLinks2);
+            
+            // Setup mobile menu toggle
+            document.getElementById("mobile-menu-btn").addEventListener("click", function() {
+                const mobileMenu = document.getElementById("mobile-menu");
+                const isHidden = mobileMenu.classList.contains("hidden");
+                mobileMenu.classList.toggle("hidden", !isHidden);
+                
+                // Change icon
+                const icon = this.querySelector("i");
+                if (isHidden) {
+                    icon.classList.remove("fa-bars");
+                    icon.classList.add("fa-times");
+                } else {
+                    icon.classList.remove("fa-times");
+                    icon.classList.add("fa-bars");
+                }
+            });
+            
+            // Setup language toggle
+            document.getElementById("language-toggle").addEventListener("click", function() {
+                currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+                updateLanguage(currentLanguage);
+                
+                // Update button text
+                const languageText = document.querySelector(".language-text");
+                languageText.textContent = currentLanguage === "ar" ? "English" : "العربية";
+            });
+            
+            // Setup smooth scrolling for navigation links (event delegation)
+            document.addEventListener("click", function(event) {
+                const link = event.target.closest("a[href^='#']");
+                if (!link) return;
+                
+                const href = link.getAttribute("href");
+                if (href === "#") return;
+                
+                event.preventDefault();
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById("mobile-menu");
+                if (!mobileMenu.classList.contains("hidden")) {
+                    mobileMenu.classList.add("hidden");
+                    const menuBtnIcon = document.querySelector("#mobile-menu-btn i");
+                    menuBtnIcon.classList.remove("fa-times");
+                    menuBtnIcon.classList.add("fa-bars");
+                }
+                
+                // Scroll to section
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ 
+                        behavior: "smooth", 
+                        block: "start" 
+                    });
+                }
+            });
+            
+            // Setup download buttons
+            const downloadButtons = document.querySelectorAll("button:has(.fa-android), button:has(.fa-desktop)");
+            downloadButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    const platform = this.querySelector(".fa-android") ? "Android" : "PC";
+                    alert(`سيبدأ تنزيل Gringo Devis لإصدار ${platform} (نموذج تجريبي)`);
+                });
+            });
+            
+            // Setup newsletter form
+            const newsletterForm = document.querySelector("footer input[type='email'] + button");
+            if (newsletterForm) {
+                newsletterForm.addEventListener("click", function() {
+                    const emailInput = this.previousElementSibling;
+                    if (emailInput.value && emailInput.value.includes("@")) {
+                        alert("شكرًا لك! ستصلك آخر التحديثات على بريدك الإلكتروني.");
+                        emailInput.value = "";
+                    } else {
+                        alert("الرجاء إدخال بريد إلكتروني صحيح.");
+                    }
+                });
+            }
+        }
+
+        // Update language function
+        function updateLanguage(lang) {
+            const data = languageData[lang];
+            
+            // Update navigation
+            document.getElementById("nav-list").innerHTML = renderNavItems(data.navItems);
+            document.getElementById("mobile-nav-list").innerHTML = renderNavItems(data.navItems);
+            
+            // Update features
+            document.getElementById("features-grid").innerHTML = renderFeatures(data.features);
+            
+            // Update steps
+            document.getElementById("steps-container").innerHTML = renderSteps(data.steps);
+            
+            // Update benefits
+            document.getElementById("benefits-grid").innerHTML = renderBenefits(data.benefits);
+            
+            // Update footer links
+            document.getElementById("footer-links-1").innerHTML = renderFooterLinks(data.footerLinks1);
+            document.getElementById("footer-links-2").innerHTML = renderFooterLinks(data.footerLinks2);
+            
+            // Update hero section text if language is English
+            if (lang === "en") {
+                document.querySelector("h1").textContent = "Gringo Devis";
+                document.querySelector("h2").textContent = "Calculate Printing Costs Easily & Professionally";
+                document.querySelector(".hero-subtext").textContent = "The best tool for calculating printing prices quickly and accurately. Designed specifically for shops, students, designers, and businesses.";
+                document.querySelector(".hero-button-1 span").textContent = "Download for Android";
+                document.querySelector(".hero-button-2 span").textContent = "Download for PC";
+                document.querySelector(".features-title").textContent = "App Features";
+                document.querySelector(".features-subtitle").textContent = "Gringo Devis provides everything you need to calculate printing costs accurately and quickly";
+                document.querySelector(".how-it-works-title").textContent = "How It Works";
+                document.querySelector(".how-it-works-subtitle").textContent = "Three simple steps to calculate printing costs";
+                document.querySelector(".screenshots-title").textContent = "App Interface";
+                document.querySelector(".screenshots-subtitle").textContent = "Modern and easy-to-use design";
+                document.querySelector(".benefits-title").textContent = "Why Gringo Devis?";
+                document.querySelector(".benefits-subtitle").textContent = "The reasons that make us the ideal choice";
+                document.querySelector(".download-title").textContent = "Download the App Now";
+                document.querySelector(".download-subtitle").textContent = "Join thousands of users who trust Gringo Devis to calculate printing costs";
+                document.querySelector(".newsletter-title").textContent = "Subscribe to Newsletter";
+                document.querySelector(".newsletter-subtitle").textContent = "Get the latest updates and special offers.";
+            } else {
+                document.querySelector("h1").textContent = "Gringo Devis";
+                document.querySelector("h2").textContent = "احسب تكلفة الطباعة بسهولة واحترافية";
+                document.querySelector(".hero-subtext").textContent = "أفضل أداة لحساب أسعار الطباعة بسرعة ودقة. صممت خصيصًا للمحلات التجارية، الطلاب، المصممين، والشركات.";
+                document.querySelector(".hero-button-1 span").textContent = "تحميل للأندرويد";
+                document.querySelector(".hero-button-2 span").textContent = "تحميل للكمبيوتر";
+                document.querySelector(".features-title").textContent = "مميزات التطبيق";
+                document.querySelector(".features-subtitle").textContent = "Gringo Devis يوفر كل ما تحتاجه لحساب تكاليف الطباعة بدقة وسرعة";
+                document.querySelector(".how-it-works-title").textContent = "كيفية الاستخدام";
+                document.querySelector(".how-it-works-subtitle").textContent = "ثلاث خطوات بسيطة لحساب تكلفة الطباعة";
+                document.querySelector(".screenshots-title").textContent = "واجهة التطبيق";
+                document.querySelector(".screenshots-subtitle").textContent = "تصميم حديث وسهل الاستخدام";
+                document.querySelector(".benefits-title").textContent = "لماذا Gringo Devis؟";
+                document.querySelector(".benefits-subtitle").textContent = "الأسباب التي تجعلنا الخيار الأمثل";
+                document.querySelector(".download-title").textContent = "حمل التطبيق الآن";
+                document.querySelector(".download-subtitle").textContent = "انضم إلى آلاف المستخدمين الذين وثقوا بـ Gringo Devis لحساب تكاليف الطباعة";
+                document.querySelector(".newsletter-title").textContent = "اشترك في النشرة الإخبارية";
+                document.querySelector(".newsletter-subtitle").textContent = "احصل على آخر التحديثات والعروض الخاصة.";
+            }
+        }
+
+        // Initialize page when DOM is loaded
+        document.addEventListener("DOMContentLoaded", initializePage);
+    </script>
+</body>
+</html>
